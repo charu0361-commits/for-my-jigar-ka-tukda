@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love Anjani</title>
+    <style>
+        :root { --primary-red: #ff4d6d; --soft-pink: #fff0f3; --text-color: #333; }
+        body {
+            /* Background image settings (Use the link you uploaded here) */
+            background-image: url('https://ibb.co/tPkHN1MV'); 
+            background-size: cover; background-position: center; background-attachment: fixed;
+            background-color: white; margin: 0; font-family: 'Poppins', sans-serif; overflow-x: hidden;
+            display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; color: var(--text-color);
+        }
+        body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.7); z-index: -2; }
+        .container-box { background: rgba(255, 255, 255, 0.95); padding: 20px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 30px; width: 100%; max-width: 600px; }
+        .heart { position: fixed; color: var(--primary-red); font-size: 20px; animation: fall linear forwards; z-index: -1; }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+        .petal { position: fixed; background-color: #ff4d6d; width: 12px; height: 12px; border-radius: 50% 0 50% 50%; animation: drift linear forwards; z-index: 10; opacity: 0.8; }
+        @keyframes drift { to { transform: translateY(100vh) translateX(100px) rotate(720deg); } }
+        #gif-container img { width: 220px; border-radius: 10px; }
+        .question-text { font-size: 26px; color: #b91c1c; margin: 30px 0; font-weight: bold; min-height: 80px; }
+        .btn-container { position: relative; height: 150px; width: 100%; }
+        #yesBtn { background-color: var(--primary-red); color: white; border: none; padding: 15px 40px; font-size: 20px; border-radius: 50px; cursor: pointer; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); z-index: 100; }
+        #noBtn { background-color: #6b7280; color: white; border: none; padding: 12px 25px; font-size: 18px; border-radius: 50px; position: absolute; cursor: pointer; transition: 0.2s; }
+        .letter-section { display: none; }
+        .envelope { background: var(--soft-pink); border: 2px solid var(--primary-red); padding: 25px; border-radius: 15px; margin-bottom: 20px; cursor: pointer; }
+        .shayeri-content { display: none; font-size: 18px; line-height: 1.8; color: #4b5563; padding-top: 15px; text-align: left; white-space: pre-line; }
+        #final-header { display: none; font-size: 32px; color: var(--primary-red); margin: 20px; font-weight: 900; animation: fadeIn 2s; }
+        .quiz-section { display: none; text-align: left; }
+        .quiz-question { margin-bottom: 15px; font-weight: bold; color: var(--primary-red); }
+        .quiz-section input { width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc; margin-top: 5px; margin-bottom: 20px; }
+        .quiz-section button { background-color: var(--primary-red); color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        #countdown { font-size: 36px; font-weight: bold; color: var(--primary-red); margin-top: 15px; }
+        .timer-unit { font-size: 14px; display: block; font-weight: normal; color: var(--text-color); }
+    </style>
+</head>
+<body>
+    <div id="player"></div>
+    <div class="container-box" id="main-container">
+        <div id="gif-container">
+            <img src="https://media.giphy.com" alt="Cute Kiss">
+        </div>
+        <div id="question" class="question-text">Will you be my Valentine, Anjani? ❤️</div>
+        <div class="btn-container">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+    <div class="container-box" id="countdown-container">
+        <h2>Valentine's Day Countdown! 💖</h2>
+        <div id="countdown">00d 00h 00m 00s</div>
+    </div>
+    <div id="final-header">hehehehe I knew it! ❤️<br>I love you so much Anjani my babyy 💋</div>
+    <div class="container-box letter-section" id="letterSection">
+        <h2>💌 Emotional Shayaris Mere Pyar Ke Naam</h2>
+        <div class="envelope" onclick="toggleLetter(this)"><strong>✉️ Tap to Open - Shayari 1</strong><div class="shayeri-content">Teri Aankhen Jaise Mausam Hai Kudrat Sa Tera chehra Hai 😍 lakh dilon Se hokar ke yeh Dil tujhpe hi thehra Hai ❤️ tab Tum mujhko dekh Kar ek bar dheere Se muskura deti Ho 😊 Teri nazrain Meri nazraon Ko Hole se samjha dete Hain 👁️‍🗨️ samajh na pata Hai yeh Dil yah to andha aur bahra hai 💖 Tum Kudrat ka Jaise koi nazara Ho ✨</div></div>
+        <div class="envelope" onclick="toggleLetter(this)"><strong>✉️ Tap to Open - Shayari 2</strong><div class="shayeri-content">kitne kam padhte Hain duniya Ko tujhse ek Main hoon jise bekar achcha lagta hai ✨ kitne Aashiq badalte hai log har roj ek Main hoon jise tu lagatar achcha lagta hai ❤️ vaise to tu sari ki sari Nayab Hai Lekin ek Teri aankhon ka war besumar achcha lagta hai 👀💘</div></div>
+        <div class="envelope" onclick="toggleLetter(this)"><strong>✉️ Tap to Open - Shayari 3</strong><div class="shayeri-content">tujhe kaise bataun main ki tujhse Kitna pyar Karta Hun 🥺 Tera hun haa Magar tujhse hi kahane Se darta hun 💓 Meri Jaa ek hoti hai Jism mein Jaan Mana yah Teri ek ek Ada per main hajaron bar Marta hoon 🌹 Liya Hai loan maine us gali mein ghar banane ko uski ek jhalak ki har mahine mein kist bharta hun 🏠 vahi ek Khwab mujhko roj ab raaton mein aata Hai vah baithi Hai Bagal mein aur Main Sindoor bharta hun 👰❤️</div></div>
+    </div>
+    <div class="container-box quiz-section" id="quizSection">
+        <h2>📝 Chhota Sa Quiz Mere Liye! (Answer Please ❤️)</h2>
+        <div class="quiz-question">1. Kya tumhe yaad hai wo pehli baar jab humne ghanto baat ki thi?</div><input type="text" placeholder="Apna answer yahan likhein">
+        <div class="quiz-question">2. Kya tum jaanti ho ki tumhari smile meri har problem ka solution hai?</div><input type="text" placeholder="Apna answer yahan likhein">
+        <div class="quiz-question">3. Kya tum taiyar ho mere saath har khushi aur gham share karne ke liye?</div><input type="text" placeholder="Apna answer yahan likhein">
+        <div class="quiz-question">4. Agar mujhe ek wish milti, toh kya tum jaanti ho main har janam mein bas tumhe maangta?</div><input type="text" placeholder="Apna answer yahan likhein">
+        <div class="quiz-question">5. Kya tum meri life ki permanent 'Good Morning' aur 'Good Night' banogi?</div><input type="text" placeholder="Apna answer yahan likhein">
+        <button onclick="alert('Thanks for answering, my love! ❤️ Waiting to hear them from you soon!')">Submit Answers</button>
+    </div>
+
+    <script>
+        var tag = document.createElement('script'); tag.src = "https://www.youtube.com"; var firstScriptTag = document.getElementsByTagName('script')[0]; firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+        var player; function onYouTubeIframeAPIReady() { player = new YT.Player('player', { height: '0', width: '0', videoId: 'uS7_R_6P_wU', events: { 'onReady': (e) => e.target.playVideo() } }); }
+        
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionText = document.getElementById('question');
+        const mainContainer = document.getElementById('main-container');
+        const finalHeader = document.getElementById('final-header');
+        const letterSection = document.getElementById('letterSection');
+        const quizSection = document.getElementById('quizSection');
+        let clickCount = 0; let yesSize = 20;
+        const stagePrompts = ["Will you be my Valentine? ❤️", "Sure? 🤨", "Strongly sure? 😳", "Think again! 🤔", "Last chance! 🥺", "Give it another thought! 😭", "Are you absolutely certain? 💖"];
+
+        // *** Yahaan code badla hai touch support ke liye ***
+        function moveNoButton() {
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 100);
+            noBtn.style.left = `${x}px`; noBtn.style.top = `${y}px`;
+        }
+        noBtn.addEventListener('mouseenter', moveNoButton); // For desktop mouse
+        noBtn.addEventListener('click', moveNoButton);      // For mobile touch (click acts like touch event)
+        // *************************************************
+
+        yesBtn.addEventListener('click', () => {
+            if (clickCount < stagePrompts.length - 1) {
+                clickCount++; questionText.innerText = stagePrompts[clickCount]; yesSize += 45; 
+                yesBtn.style.fontSize = `${yesSize}px`; yesBtn.innerText = "SURE! ❤️";
+            } else { showFinalCelebration(); }
+        });
+        function showFinalCelebration() {
+            mainContainer.style.display = 'none'; finalHeader.style.display = 'block';
+            letterSection.style.display = 'block'; quizSection.style.display = 'block';
+            startRosePetals();
+        }
+        function toggleLetter(el) {
+            const content = el.querySelector('.shayeri-content'); content.style.display = content.style.display === 'block' ? 'none' : 'block';
+        }
+        setInterval(() => { const h = document.createElement('div'); h.classList.add('heart'); h.innerHTML = '❤️'; h.style.left = Math.random() * 100 + 'vw'; h.style.animationDuration = Math.random() * 3 + 2 + 's'; document.body.appendChild(h); setTimeout(() => h.remove(), 5000); }, 400);
+        function startRosePetals() { setInterval(() => { const p = document.createElement('div'); p.classList.add('petal'); p.style.left = Math.random() * 100 + 'vw'; p.style.animationDuration = Math.random() * 4 + 2 + 's'; document.body.appendChild(p); setTimeout(() => p.remove(), 6000); }, 100); }
+        function updateCountdown() {
+            const valentineDate = new Date("Feb 14, 2026 00:00:00").getTime(); const now = new Date().getTime(); const distance = valentineDate - now;
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24)); const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)); const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)); const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            document.getElementById("countdown").innerHTML = `${days}<span class="timer-unit">d</span> ${hours}<span class="timer-unit">h</span> ${minutes}<span class="timer-unit">m</span> ${seconds}<span class="timer-unit">s</span>`;
+            if (distance < 0) { clearInterval(countdownInterval); document.getElementById("countdown").innerHTML = "Happy Valentine's Day! ❤️"; }
+        }
+        const countdownInterval = setInterval(updateCountdown, 1000); updateCountdown();
+    </script>
+</body>
+</html>
